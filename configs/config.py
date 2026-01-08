@@ -113,11 +113,23 @@ class Config:
     def __repr__(self) -> str:
         return f"Config(frozen={self._frozen}, data={self.to_dict()})"
 
+def _normalize_types(obj):
+    if isinstance(obj, dict):
+        return {k: _normalize_types(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_normalize_types(v) for v in obj]
+    if isinstance(obj, str):
+        return infer_type(obj)
+    return obj
+
 
 def load_config(path: str) -> Config:
     with open(path, 'r') as f:
         data = yaml.safe_load(f) or {}
+
+    data = _normalize_types(data)
     return Config(data)
+
 
 def save_config(cfg: Config, path: str) -> None:
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)

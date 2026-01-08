@@ -1,5 +1,9 @@
-data: 
+data:
+  text_path: data/data.txt
+  cache_dir: data/cache
   block_size: 256
+  val_ratio: 0.01
+  num_workers: 2
 
 model: 
   n_layers: 2
@@ -8,11 +12,19 @@ model:
   d_ff: 512
   dropout: 0.1
 
-train: 
-  batch_size: 16
-  max_steps: 50
+train:
   lr: 3e-4
+  max_steps: 200
+  log_every: 1
+  eval_every: 10
+  save_every: 200        # 每多少 step 保存一次
+  keep_last_n: 3         # 只保留最近 N 个
+  resume: ""             # 留空则自动找最新 ckpt；也可指定路径
+  grad_clip: 1.0
+  batch_size: 16
   warmup_steps: 10
+  seed: 1337
+  deterministic: true
 
 precision: 
   bf16: true
