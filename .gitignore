@@ -4,3 +4,4 @@ logs/
 runs/
 checkpoints/
 row_data/
+data_cache/

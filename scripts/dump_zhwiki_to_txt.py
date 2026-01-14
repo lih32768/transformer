@@ -19,7 +19,7 @@ def guess_text_key(example: dict) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=str, default="data/data.txt", help="Output txt path")
+    ap.add_argument("--out", type=str, default="data_cache/data.txt", help="Output txt path")
     ap.add_argument("--max_docs", type=int, default=50000, help="Max number of documents to dump")
     ap.add_argument("--max_chars", type=int, default=0, help="Stop after dumping this many characters (0=disable)")
     ap.add_argument("--print_every", type=int, default=1000, help="Print progress every N docs")

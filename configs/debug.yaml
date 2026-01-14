@@ -1,6 +1,6 @@
 data:
-  text_path: data/data.txt
-  cache_dir: data/cache
+  text_path: data_cache/data.txt
+  cache_dir: data_cache/cache
   block_size: 256
   val_ratio: 0.01
   num_workers: 2
